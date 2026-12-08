@@ -91,7 +91,7 @@ if st.button("Get answer", type="primary"):
                 result = response.json()
 
                 st.subheader("Answer")
-                st.write(result["answer"])
+                st.text(result["answer"])
 
                 if response_type == "Answer + Supporting Sources":
                     st.subheader("Supporting policy information")
@@ -100,7 +100,7 @@ if st.button("Get answer", type="primary"):
                         start=1
                     ):
                         with st.expander(f"Source {i}"):
-                            st.write(chunk)
+                            st.code(chunk)
             else:
                 st.error(
                     f"The RAG API returned status {response.status_code}: "
